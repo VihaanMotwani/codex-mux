@@ -1,5 +1,6 @@
 allowBuilds:
-  '@firebase/util': true
+  electron: true
+  electron-winstaller: false
   esbuild: true
   node-pty: true
   protobufjs: true

@@ -1,4 +1,4 @@
-import { mkdir, mkdtemp, readFile, rm, stat, symlink, writeFile } from 'node:fs/promises'
+import { mkdir, mkdtemp, readFile, realpath, rm, stat, symlink, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { tmpdir } from 'node:os'
 import { afterEach, describe, expect, it, vi } from 'vitest'
@@ -203,6 +203,7 @@ describe('writeWorkspaceRootsState', () => {
       await mkdir(canonicalRoot, { recursive: true })
       await mkdir(symlinkParent, { recursive: true })
       await symlink(canonicalRoot, symlinkRoot)
+      const resolvedCanonicalRoot = await realpath(canonicalRoot)
       await writeWorkspaceRootsState({
         order: [symlinkRoot, 'remote-project-id', canonicalRoot],
         labels: {
@@ -222,16 +223,16 @@ describe('writeWorkspaceRootsState', () => {
 
       const rawState = JSON.parse(await readFile(join(codexHome, '.codex-global-state.json'), 'utf8')) as Record<string, unknown>
       expect(rawState['electron-saved-workspace-roots']).toEqual([
-        canonicalRoot,
+        resolvedCanonicalRoot,
         'remote-project-id',
       ])
-      expect(rawState['active-workspace-roots']).toEqual([canonicalRoot])
+      expect(rawState['active-workspace-roots']).toEqual([resolvedCanonicalRoot])
       expect(rawState['project-order']).toEqual([
         'remote-project-id',
-        canonicalRoot,
+        resolvedCanonicalRoot,
       ])
       expect(rawState['electron-workspace-root-labels']).toEqual({
-        [canonicalRoot]: 'Canonical Demo',
+        [resolvedCanonicalRoot]: 'Canonical Demo',
         'remote-project-id': 'Remote Demo',
       })
     } finally {

@@ -2,6 +2,8 @@ import {
   assignThread,
   clearThread,
   createWorkspace,
+  findPane,
+  listPanes,
   restoreWorkspace,
   type MuxWorkspace,
 } from './workspace'
@@ -74,7 +76,21 @@ export function assignThreadToPane(
   paneId: string,
   threadId: string | null,
 ): MuxState {
-  if (!state.workspaces.some((workspace) => workspace.id === workspaceId)) return state
+  const targetWorkspace = state.workspaces.find((workspace) => workspace.id === workspaceId)
+  if (!targetWorkspace) return state
+
+  const targetPane = findPane(targetWorkspace.root, paneId)
+  if (!targetPane) return state
+
+  const alreadyExclusive = targetPane.threadId === threadId && (
+    threadId === null
+    || state.workspaces.every((workspace) => (
+      listPanes(workspace.root).every((pane) => (
+        pane.id === paneId || pane.threadId !== threadId
+      ))
+    ))
+  )
+  if (alreadyExclusive) return state
 
   return {
     ...state,

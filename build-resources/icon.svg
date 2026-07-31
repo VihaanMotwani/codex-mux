@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#181b16"/>
+      <stop offset="1" stop-color="#080a08"/>
+    </linearGradient>
+    <linearGradient id="lime" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#dcff67"/>
+      <stop offset="1" stop-color="#9ddc35"/>
+    </linearGradient>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="18" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <rect width="1024" height="1024" rx="224" fill="url(#bg)"/>
+  <path d="M180 338H844M180 512H844M180 686H844M338 180V844M512 180V844M686 180V844"
+        fill="none" stroke="#2b3028" stroke-width="3"/>
+  <rect x="186" y="218" width="652" height="588" rx="76" fill="#0d100c" stroke="#41483b" stroke-width="12"/>
+  <path d="M512 232V792M200 512H824" fill="none" stroke="#252b23" stroke-width="12"/>
+  <rect x="244" y="276" width="214" height="182" rx="30" fill="#151a13" stroke="url(#lime)" stroke-width="18" filter="url(#glow)"/>
+  <rect x="566" y="566" width="214" height="182" rx="30" fill="#151a13" stroke="url(#lime)" stroke-width="18"/>
+  <path d="M290 340h122M290 390h76M612 630h122M612 680h76"
+        fill="none" stroke="#d8ff64" stroke-width="18" stroke-linecap="round"/>
+</svg>

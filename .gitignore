@@ -1,13 +1,17 @@
 node_modules/
 dist/
 dist-cli/
+dist-electron/
+release/
 output/
+outputs/
+build-resources/icon.iconset/
+build-resources/icon.svg.png
 .playwright-cli/
 test-results/
 *.tsbuildinfo
 
 package-lock.json
-pnpm-lock.yaml
 .codex/
 .env.local
 

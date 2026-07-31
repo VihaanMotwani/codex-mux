@@ -8,7 +8,7 @@ import {
   restoreMuxState,
   selectWorkspace,
 } from './state'
-import { findPane } from './workspace'
+import { assignThread, findPane, splitPane } from './workspace'
 
 describe('mux state', () => {
   it('keeps named workspaces while giving each task one pane owner', () => {
@@ -47,5 +47,23 @@ describe('mux state', () => {
     expect(removed.activeWorkspaceId).toBe(removed.workspaces[0]!.id)
     expect(restored).toEqual(removed)
     expect(removeWorkspace(removed, removed.activeWorkspaceId)).toBe(removed)
+  })
+
+  it('does not steal focus when a mounted pane reports its existing task', () => {
+    const initial = createMuxState()
+    const workspace = initial.workspaces[0]!
+    const assigned = assignThread(workspace, workspace.focusedPaneId, 'thread-123')
+    const split = splitPane(assigned, assigned.focusedPaneId, 'horizontal')
+    const state = { ...initial, workspaces: [split] }
+
+    const unchanged = assignThreadToPane(
+      state,
+      split.id,
+      assigned.focusedPaneId,
+      'thread-123',
+    )
+
+    expect(unchanged).toBe(state)
+    expect(unchanged.workspaces[0]!.focusedPaneId).toBe(split.focusedPaneId)
   })
 })

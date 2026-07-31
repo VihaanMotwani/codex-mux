@@ -120,9 +120,15 @@ export function prependPathEntry(existingPath: string, entry: string): string {
 export function resolveCodexCommand(): string | null {
   const explicit = process.env.CODEXUI_CODEX_COMMAND?.trim()
   const packageCandidates = getPotentialNpmPrefixes().flatMap(getPotentialCodexExecutables)
+  const macAppCandidates = process.platform === 'darwin'
+    ? [
+        '/Applications/Codex.app/Contents/Resources/codex',
+        '/Applications/ChatGPT.app/Contents/Resources/codex',
+      ]
+    : []
   const fallbackCandidates = process.platform === 'win32'
     ? [...packageCandidates, 'codex']
-    : ['codex', ...packageCandidates]
+    : ['codex', ...macAppCandidates, ...packageCandidates]
 
   for (const candidate of uniqueStrings([explicit, ...fallbackCandidates])) {
     if (isRunnableCommand(candidate, ['--version'])) {
