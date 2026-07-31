@@ -103,22 +103,22 @@ function resolveViteRollbackDebugFallback(): string {
 const viteRollbackDebugFallback = resolveViteRollbackDebugFallback();
 
 export default defineConfig({
+  publicDir: false,
   define: {
     "import.meta.env.VITE_WORKTREE_NAME": JSON.stringify(worktreeName),
     "import.meta.env.VITE_APP_VERSION": JSON.stringify(appVersion),
     "import.meta.env.VITE_ROLLBACK_DEBUG_FALLBACK": JSON.stringify(viteRollbackDebugFallback),
   },
   server: {
-    host: "0.0.0.0",
+    host: "127.0.0.1",
     port: 5173,
-    allowedHosts: [".trycloudflare.com"],
     watch: {
       ignored: [
         '**/.omx/**',
         '**/.cursor/**',
         '**/.playwright-cli/**',
         '**/dist/**',
-        '**/dist-cli/**',
+        '**/dist-electron/**',
       ],
     },
   },
