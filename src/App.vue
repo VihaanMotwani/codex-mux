@@ -2,30 +2,29 @@
   <div class="mux-app" :class="{ 'is-native': isNative }">
     <aside class="mux-sidebar">
       <header class="mux-brand">
-        <div class="mux-mark" aria-hidden="true">
-          <span />
-          <span />
+        <img class="mux-brand-icon" :src="muxIconUrl" alt="" aria-hidden="true" />
+        <div class="mux-brand-copy">
+          <h1>Codex Mux</h1>
+          <p>Multiplexer</p>
         </div>
-        <div>
-          <h1>CODEX MUX</h1>
-          <p>LOCAL TASK CONTROL</p>
-        </div>
-        <span class="mux-local-badge">LOCAL</span>
+        <span class="mux-local-badge">Local</span>
       </header>
 
+      <button class="mux-new-task" type="button" @click="showNewTask">
+        <IconTablerFilePencil aria-hidden="true" />
+        <span>New task</span>
+      </button>
+
       <div class="mux-search">
-        <svg viewBox="0 0 18 18" aria-hidden="true">
-          <circle cx="7.5" cy="7.5" r="4.5" />
-          <path d="m11 11 4 4" />
-        </svg>
+        <IconTablerSearch aria-hidden="true" />
         <input v-model="searchQuery" type="search" placeholder="Find a task" aria-label="Find a task" />
         <kbd>⌘K</kbd>
       </div>
 
       <div class="mux-task-heading">
-        <span>OPEN TASKS</span>
+        <span>Tasks</span>
         <button type="button" title="Refresh tasks" aria-label="Refresh tasks" @click="void loadThreads()">
-          ↻
+          <IconTablerRefresh aria-hidden="true" />
         </button>
       </div>
 
@@ -61,7 +60,7 @@
       </div>
 
       <footer class="mux-sidebar-footer">
-        <span><i class="is-online" /> app-server connected</span>
+        <span><i class="is-online" /> Connected</span>
         <span>{{ allThreads.length }} tasks</span>
       </footer>
     </aside>
@@ -106,13 +105,12 @@
             </button>
           </div>
           <button class="mux-add-workspace" type="button" title="New workspace" aria-label="New workspace" @click="createNamedWorkspace">
-            +
+            <IconTablerPlus aria-hidden="true" />
           </button>
         </nav>
 
         <div class="mux-global-actions">
           <span class="mux-shortcut-hint">⌘D split right · ⇧⌘D split down</span>
-          <button type="button" @click="showNewTask">NEW TASK</button>
         </div>
       </header>
 
@@ -140,6 +138,11 @@
 <script setup lang="ts">
 import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import { getThreadGroups } from './api/codexGateway'
+import muxIconUrl from '../build-resources/icon.svg?url'
+import IconTablerFilePencil from './components/icons/IconTablerFilePencil.vue'
+import IconTablerPlus from './components/icons/IconTablerPlus.vue'
+import IconTablerRefresh from './components/icons/IconTablerRefresh.vue'
+import IconTablerSearch from './components/icons/IconTablerSearch.vue'
 import MuxWorkspaceNode from './components/mux/MuxWorkspaceNode.vue'
 import {
   addWorkspace,
@@ -423,28 +426,37 @@ onUnmounted(() => {
 
 <style scoped>
 .mux-app {
-  --mux-bg: #0b0c0a;
-  --mux-panel: #151612;
-  --mux-line: #2a2c25;
-  --mux-text: #f0f0e8;
-  --mux-muted: #7f8277;
-  --mux-accent: #d7ff64;
+  --mux-bg: #0d0d0d;
+  --mux-sidebar: #171717;
+  --mux-surface: #181818;
+  --mux-surface-hover: #212121;
+  --mux-surface-active: #242424;
+  --mux-line: rgb(255 255 255 / 8%);
+  --mux-line-strong: rgb(255 255 255 / 16%);
+  --mux-text: rgb(255 255 255 / 92%);
+  --mux-text-secondary: rgb(255 255 255 / 62%);
+  --mux-muted: rgb(255 255 255 / 42%);
+  --mux-faint: rgb(255 255 255 / 28%);
+  --mux-running: #8ab4f8;
+  --mux-waiting: #e7ad62;
   display: grid;
-  grid-template-columns: 284px minmax(0, 1fr);
+  grid-template-columns: 276px minmax(0, 1fr);
   width: 100vw;
   height: 100vh;
   height: 100dvh;
   overflow: hidden;
   color: var(--mux-text);
   background: var(--mux-bg);
-  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+  font-size: 13px;
+  -webkit-font-smoothing: antialiased;
 }
 
 .mux-sidebar {
   display: grid;
-  grid-template-rows: auto auto auto minmax(0, 1fr) auto;
+  grid-template-rows: 58px auto auto auto minmax(0, 1fr) auto;
   min-height: 0;
-  background: #11120f;
+  background: var(--mux-sidebar);
   border-right: 1px solid var(--mux-line);
 }
 
@@ -453,93 +465,126 @@ onUnmounted(() => {
   width: 100%;
   height: 100%;
   place-items: center;
-  color: #6f7368;
-  font: 600 10px/1 "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  color: var(--mux-muted);
+  font-size: 12px;
 }
 
 .mux-brand {
   display: flex;
   align-items: center;
-  gap: 11px;
-  height: 68px;
-  padding: 0 16px;
-  border-bottom: 1px solid var(--mux-line);
+  gap: 9px;
+  min-width: 0;
+  padding: 0 13px;
   -webkit-app-region: drag;
 }
 
 .mux-app.is-native .mux-brand {
-  padding-left: 78px;
+  padding-left: 76px;
 }
 
-.mux-mark {
-  display: grid;
-  grid-template-columns: repeat(2, 7px);
-  gap: 3px;
-  width: 24px;
-  height: 24px;
-  place-content: center;
-  background: var(--mux-accent);
-  border-radius: 4px;
-  transform: rotate(-3deg);
+.mux-brand-icon {
+  width: 26px;
+  height: 26px;
+  flex: 0 0 auto;
+  border-radius: 7px;
+  filter: grayscale(1) brightness(1.8);
+  opacity: 0.88;
 }
 
-.mux-mark span {
-  width: 7px;
-  height: 15px;
-  background: #11120f;
+.mux-brand-copy {
+  min-width: 0;
 }
 
 .mux-brand h1,
 .mux-brand p {
+  overflow: hidden;
   margin: 0;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .mux-brand h1 {
-  font: 700 13px/1.15 "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
-  letter-spacing: 0.08em;
+  color: var(--mux-text);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
 }
 
 .mux-brand p {
-  margin-top: 3px;
-  color: #6e7167;
-  font: 600 8px/1.1 "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
-  letter-spacing: 0.18em;
+  margin-top: 1px;
+  color: var(--mux-muted);
+  font-size: 10px;
+  line-height: 1.2;
 }
 
 .mux-local-badge {
   margin-left: auto;
-  padding: 3px 5px;
-  color: var(--mux-accent);
-  background: rgb(215 255 100 / 8%);
-  border: 1px solid rgb(215 255 100 / 24%);
-  border-radius: 3px;
-  font: 700 8px/1 "IBM Plex Mono", monospace;
-  letter-spacing: 0.08em;
+  padding: 3px 7px;
+  color: var(--mux-muted);
+  background: rgb(255 255 255 / 4%);
+  border: 1px solid var(--mux-line);
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 500;
+}
+
+.mux-new-task {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  height: 34px;
+  margin: 5px 10px 3px;
+  padding: 0 10px;
+  color: var(--mux-text);
+  text-align: left;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 500;
+}
+
+.mux-new-task:hover {
+  background: var(--mux-surface-hover);
+}
+
+.mux-new-task:focus-visible {
+  border-color: var(--mux-line-strong);
+  outline: none;
+}
+
+.mux-new-task svg {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 auto;
+  color: var(--mux-text-secondary);
 }
 
 .mux-search {
   display: grid;
-  grid-template-columns: 18px minmax(0, 1fr) auto;
+  grid-template-columns: 16px minmax(0, 1fr) auto;
   align-items: center;
-  gap: 7px;
-  margin: 14px 12px 10px;
-  padding: 8px 9px;
-  background: #191a16;
-  border: 1px solid #2c2e27;
-  border-radius: 7px;
+  gap: 8px;
+  min-height: 34px;
+  margin: 3px 10px 6px;
+  padding: 0 9px;
+  background: rgb(255 255 255 / 4%);
+  border: 1px solid transparent;
+  border-radius: 8px;
+  transition: background 120ms ease, border-color 120ms ease;
 }
 
 .mux-search:focus-within {
-  border-color: #626758;
+  background: rgb(255 255 255 / 5%);
+  border-color: var(--mux-line-strong);
 }
 
 .mux-search svg {
   width: 16px;
-  fill: none;
-  stroke: #696c62;
-  stroke-width: 1.4;
+  height: 16px;
+  color: var(--mux-muted);
 }
 
 .mux-search input {
@@ -549,96 +594,122 @@ onUnmounted(() => {
   background: transparent;
   border: 0;
   outline: 0;
+  font: inherit;
   font-size: 12px;
 }
 
 .mux-search input::placeholder {
-  color: #696c62;
+  color: var(--mux-muted);
 }
 
 .mux-search kbd {
-  padding: 2px 4px;
-  color: #686b61;
-  background: #22231e;
-  border: 1px solid #30322b;
-  border-radius: 3px;
-  font: 500 9px/1 "IBM Plex Mono", monospace;
+  padding: 2px 5px;
+  color: var(--mux-faint);
+  background: rgb(255 255 255 / 4%);
+  border: 1px solid var(--mux-line);
+  border-radius: 4px;
+  font: 500 9px/1.1 "SFMono-Regular", Consolas, monospace;
 }
 
 .mux-task-heading {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 7px 15px;
-  color: #686b61;
-  font: 700 9px/1 "IBM Plex Mono", monospace;
-  letter-spacing: 0.14em;
+  min-height: 31px;
+  padding: 5px 13px 3px 15px;
+  color: var(--mux-muted);
+  font-size: 11px;
+  font-weight: 500;
 }
 
 .mux-task-heading button {
-  color: #73776b;
+  display: grid;
+  width: 25px;
+  height: 25px;
+  place-items: center;
+  padding: 0;
+  color: var(--mux-muted);
   background: transparent;
   border: 0;
+  border-radius: 6px;
   cursor: pointer;
+}
+
+.mux-task-heading button:hover {
+  color: var(--mux-text-secondary);
+  background: var(--mux-surface-hover);
+}
+
+.mux-task-heading svg {
+  width: 14px;
+  height: 14px;
 }
 
 .mux-task-list {
   min-height: 0;
-  padding: 0 8px 16px;
+  padding: 0 7px 14px;
   overflow-y: auto;
+  scrollbar-color: rgb(255 255 255 / 14%) transparent;
+  scrollbar-width: thin;
 }
 
 .mux-task-group h2 {
-  margin: 12px 7px 5px;
+  margin: 11px 9px 4px;
   overflow: hidden;
-  color: #65685f;
-  font: 600 10px/1.3 "IBM Plex Mono", monospace;
+  color: var(--mux-muted);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.35;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .mux-task-row {
   display: grid;
-  grid-template-columns: 9px minmax(0, 1fr) auto;
+  grid-template-columns: 7px minmax(0, 1fr) auto;
   width: 100%;
   align-items: center;
-  gap: 7px;
-  padding: 8px 8px;
+  gap: 8px;
+  min-height: 45px;
+  padding: 6px 8px;
   text-align: left;
-  color: #d4d4cc;
+  color: var(--mux-text-secondary);
   background: transparent;
   border: 1px solid transparent;
-  border-radius: 6px;
+  border-radius: 8px;
   cursor: pointer;
+  transition: background 100ms ease, color 100ms ease;
 }
 
-.mux-task-row:hover,
+.mux-task-row:hover {
+  color: var(--mux-text);
+  background: var(--mux-surface-hover);
+}
+
 .mux-task-row.is-open {
-  background: #1a1b17;
-  border-color: #262820;
+  color: var(--mux-text);
+  background: var(--mux-surface-active);
 }
 
 .mux-task-state {
-  width: 6px;
-  height: 6px;
+  width: 5px;
+  height: 5px;
   border-radius: 999px;
-  background: #4d5048;
+  background: rgb(255 255 255 / 22%);
 }
 
 .mux-task-row.is-running .mux-task-state {
-  background: var(--mux-accent);
-  box-shadow: 0 0 7px rgb(215 255 100 / 45%);
+  background: var(--mux-running);
 }
 
 .mux-task-row.needs-input .mux-task-state {
-  background: #ffb86b;
-  box-shadow: 0 0 7px rgb(255 184 107 / 38%);
+  background: var(--mux-waiting);
 }
 
 .mux-task-copy {
   display: grid;
   min-width: 0;
-  gap: 3px;
+  gap: 2px;
 }
 
 .mux-task-copy strong,
@@ -649,38 +720,44 @@ onUnmounted(() => {
 }
 
 .mux-task-copy strong {
-  font-size: 11px;
-  font-weight: 570;
+  color: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: -0.005em;
 }
 
 .mux-task-copy small {
-  color: #666960;
-  font-size: 9px;
+  color: var(--mux-muted);
+  font-size: 10px;
+  line-height: 1.3;
 }
 
 .mux-open-indicator {
-  color: var(--mux-accent);
-  font-size: 8px;
+  color: var(--mux-muted);
+  font-size: 7px;
 }
 
 .mux-empty-list,
 .mux-list-error {
   margin: 18px 10px;
-  color: #73766d;
-  font-size: 11px;
+  color: var(--mux-muted);
+  font-size: 12px;
 }
 
 .mux-list-error {
-  color: #ff9e8a;
+  color: #f3a39a;
 }
 
 .mux-sidebar-footer {
   display: flex;
+  min-height: 35px;
+  align-items: center;
   justify-content: space-between;
-  padding: 10px 13px;
-  color: #5f6259;
+  padding: 0 13px;
+  color: var(--mux-faint);
   border-top: 1px solid var(--mux-line);
-  font: 500 8px/1 "IBM Plex Mono", monospace;
+  font-size: 10px;
 }
 
 .mux-sidebar-footer i {
@@ -688,13 +765,13 @@ onUnmounted(() => {
   width: 5px;
   height: 5px;
   margin-right: 4px;
-  background: var(--mux-accent);
+  background: #78b98b;
   border-radius: 999px;
 }
 
 .mux-main {
   display: grid;
-  grid-template-rows: 52px minmax(0, 1fr);
+  grid-template-rows: 48px minmax(0, 1fr);
   min-width: 0;
   min-height: 0;
 }
@@ -704,7 +781,7 @@ onUnmounted(() => {
   align-items: stretch;
   justify-content: space-between;
   min-width: 0;
-  background: #12130f;
+  background: var(--mux-surface);
   border-bottom: 1px solid var(--mux-line);
   -webkit-app-region: drag;
 }
@@ -718,8 +795,8 @@ onUnmounted(() => {
 }
 
 .mux-workspace-tabs {
-  gap: 3px;
-  padding: 0 9px;
+  gap: 2px;
+  padding: 0 8px;
   overflow-x: auto;
 }
 
@@ -727,100 +804,106 @@ onUnmounted(() => {
   position: relative;
   display: flex;
   align-items: center;
-  height: 33px;
+  height: 30px;
   background: transparent;
   border: 1px solid transparent;
-  border-radius: 5px;
+  border-radius: 8px;
 }
 
 .mux-workspace-tab.is-active {
-  background: #1e2019;
-  border-color: #303229;
+  background: var(--mux-surface-active);
+  border-color: var(--mux-line);
 }
 
 .mux-workspace-tab > button:first-of-type {
   height: 100%;
-  padding: 0 10px;
-  color: #8c8f84;
+  padding: 0 9px;
+  color: var(--mux-muted);
   background: transparent;
   border: 0;
   cursor: pointer;
-  font: 600 10px/1 "IBM Plex Mono", monospace;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 500;
 }
 
 .mux-workspace-tab.is-active > button:first-of-type {
-  color: #ededE5;
+  color: var(--mux-text);
 }
 
 .mux-workspace-tab button span {
   margin-left: 6px;
-  color: #61645a;
-  font-size: 8px;
+  color: var(--mux-muted);
+  font-size: 10px;
 }
 
 .mux-workspace-tab input {
   width: 110px;
   margin: 0 7px;
-  padding: 4px 5px;
+  padding: 4px 6px;
   color: var(--mux-text);
-  background: #0d0e0b;
-  border: 1px solid var(--mux-accent);
-  border-radius: 3px;
+  background: #101010;
+  border: 1px solid var(--mux-line-strong);
+  border-radius: 5px;
   outline: 0;
-  font: 600 10px/1 "IBM Plex Mono", monospace;
+  font: inherit;
+  font-size: 11px;
 }
 
 .mux-tab-close,
 .mux-add-workspace {
-  color: #74776d;
+  color: var(--mux-muted);
   background: transparent;
   border: 0;
+  border-radius: 6px;
   cursor: pointer;
 }
 
 .mux-tab-close {
   padding: 0 7px 1px 0;
+  font-size: 15px;
 }
 
 .mux-add-workspace {
+  display: grid;
   width: 28px;
   height: 28px;
-  font-size: 17px;
+  place-items: center;
+  padding: 0;
+}
+
+.mux-add-workspace:hover,
+.mux-tab-close:hover {
+  color: var(--mux-text-secondary);
+  background: var(--mux-surface-hover);
+}
+
+.mux-add-workspace svg {
+  width: 15px;
+  height: 15px;
 }
 
 .mux-global-actions {
-  gap: 12px;
   flex: 0 0 auto;
   padding: 0 12px;
 }
 
 .mux-shortcut-hint {
-  color: #5f6258;
-  font: 500 8px/1 "IBM Plex Mono", monospace;
-}
-
-.mux-global-actions button {
-  padding: 7px 10px;
-  color: #11120f;
-  background: var(--mux-accent);
-  border: 0;
-  border-radius: 4px;
-  cursor: pointer;
-  font: 750 9px/1 "IBM Plex Mono", monospace;
-  letter-spacing: 0.06em;
+  color: var(--mux-faint);
+  font: 500 9px/1 "SFMono-Regular", Consolas, monospace;
 }
 
 .mux-canvas {
   min-width: 0;
   min-height: 0;
-  padding: 5px;
+  padding: 6px;
   overflow: hidden;
-  background: #080907;
+  background: var(--mux-bg);
 }
 
 @media (max-width: 900px) {
   .mux-app {
-    grid-template-columns: 220px minmax(0, 1fr);
+    grid-template-columns: 232px minmax(0, 1fr);
   }
 
   .mux-shortcut-hint {
