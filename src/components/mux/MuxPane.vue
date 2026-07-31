@@ -21,29 +21,17 @@
 
       <div class="mux-pane-actions">
         <button type="button" title="Split right" aria-label="Split right" @click.stop="emit('split', pane.id, 'horizontal')">
-          <svg viewBox="0 0 18 18" aria-hidden="true">
-            <rect x="2.5" y="3" width="13" height="12" rx="1.5" />
-            <path d="M9 3v12" />
-          </svg>
+          <IconTablerLayoutSidebar aria-hidden="true" />
         </button>
         <button type="button" title="Split down" aria-label="Split down" @click.stop="emit('split', pane.id, 'vertical')">
-          <svg viewBox="0 0 18 18" aria-hidden="true">
-            <rect x="2.5" y="3" width="13" height="12" rx="1.5" />
-            <path d="M2.5 9h13" />
-          </svg>
+          <IconTablerLayoutSidebar class="is-rows" aria-hidden="true" />
         </button>
         <button type="button" :title="zoomed ? 'Restore panes' : 'Zoom pane'" :aria-label="zoomed ? 'Restore panes' : 'Zoom pane'" @click.stop="emit('zoom', pane.id)">
-          <svg v-if="!zoomed" viewBox="0 0 18 18" aria-hidden="true">
-            <path d="M6.5 3H3v3.5M11.5 3H15v3.5M6.5 15H3v-3.5M11.5 15H15v-3.5" />
-          </svg>
-          <svg v-else viewBox="0 0 18 18" aria-hidden="true">
-            <path d="M3 6.5h3.5V3M15 6.5h-3.5V3M3 11.5h3.5V15M15 11.5h-3.5V15" />
-          </svg>
+          <IconTablerMaximize v-if="!zoomed" aria-hidden="true" />
+          <IconTablerMinimize v-else aria-hidden="true" />
         </button>
         <button type="button" title="Close pane" aria-label="Close pane" :disabled="!canClose" @click.stop="emit('close', pane.id)">
-          <svg viewBox="0 0 18 18" aria-hidden="true">
-            <path d="m5 5 8 8M13 5l-8 8" />
-          </svg>
+          <IconTablerX aria-hidden="true" />
         </button>
       </div>
     </header>
@@ -59,6 +47,10 @@
 
 <script setup lang="ts">
 import { computed } from 'vue'
+import IconTablerLayoutSidebar from '../icons/IconTablerLayoutSidebar.vue'
+import IconTablerMaximize from '../icons/IconTablerMaximize.vue'
+import IconTablerMinimize from '../icons/IconTablerMinimize.vue'
+import IconTablerX from '../icons/IconTablerX.vue'
 import type { UiThread } from '../../types/codex'
 import type { PaneNode, SplitDirection } from '../../mux/workspace'
 
@@ -114,57 +106,56 @@ function onDrop(event: DragEvent): void {
 .mux-pane {
   position: relative;
   display: grid;
-  grid-template-rows: 42px minmax(0, 1fr);
+  grid-template-rows: 46px minmax(0, 1fr);
   width: 100%;
   height: 100%;
   min-width: 0;
   min-height: 0;
   overflow: hidden;
-  background: #111210;
-  border: 1px solid transparent;
+  background: #181818;
+  border: 1px solid rgb(255 255 255 / 7%);
+  border-radius: 8px;
   transition: border-color 120ms ease, box-shadow 120ms ease;
 }
 
 .mux-pane.is-focused {
-  border-color: #d7ff64;
-  box-shadow: inset 0 0 0 1px rgb(215 255 100 / 22%);
+  border-color: rgb(255 255 255 / 24%);
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 5%);
 }
 
 .mux-pane-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 10px;
   min-width: 0;
-  padding: 0 8px 0 12px;
-  background: #191a17;
-  border-bottom: 1px solid #2b2c27;
+  padding: 0 8px 0 13px;
+  background: #181818;
+  border-bottom: 1px solid rgb(255 255 255 / 8%);
 }
 
 .mux-pane-identity {
   display: flex;
   align-items: center;
-  gap: 9px;
+  gap: 8px;
   min-width: 0;
 }
 
 .mux-pane-status {
-  width: 7px;
-  height: 7px;
+  width: 6px;
+  height: 6px;
   flex: 0 0 auto;
   border-radius: 999px;
-  background: #65675f;
+  background: rgb(255 255 255 / 24%);
 }
 
 .mux-pane-status.is-running {
-  background: #d7ff64;
-  box-shadow: 0 0 9px rgb(215 255 100 / 56%);
+  background: #8ab4f8;
   animation: mux-pulse 1.7s ease-in-out infinite;
 }
 
 .mux-pane-status.is-waiting {
-  background: #ffb86b;
-  box-shadow: 0 0 9px rgb(255 184 107 / 48%);
+  background: #e7ad62;
 }
 
 .mux-pane-title-wrap {
@@ -182,37 +173,38 @@ function onDrop(event: DragEvent): void {
 }
 
 .mux-pane-title {
-  color: #f3f2eb;
-  font: 600 12px/1.2 "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
+  color: rgb(255 255 255 / 90%);
+  font: 500 12px/1.25 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+  letter-spacing: -0.005em;
 }
 
 .mux-pane-meta {
-  color: #777a70;
-  font: 500 10px/1.2 Inter, ui-sans-serif, system-ui, sans-serif;
+  color: rgb(255 255 255 / 42%);
+  font: 400 11px/1.25 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
 }
 
 .mux-pane-actions {
   display: flex;
-  gap: 2px;
+  gap: 1px;
   flex: 0 0 auto;
 }
 
 .mux-pane-actions button {
   display: grid;
-  width: 27px;
-  height: 27px;
+  width: 28px;
+  height: 28px;
   place-items: center;
   padding: 0;
-  color: #8e9187;
+  color: rgb(255 255 255 / 46%);
   background: transparent;
   border: 0;
-  border-radius: 5px;
+  border-radius: 7px;
   cursor: pointer;
 }
 
 .mux-pane-actions button:hover:not(:disabled) {
-  color: #f6f5ed;
-  background: #2a2c26;
+  color: rgb(255 255 255 / 88%);
+  background: rgb(255 255 255 / 7%);
 }
 
 .mux-pane-actions button:disabled {
@@ -221,11 +213,12 @@ function onDrop(event: DragEvent): void {
 }
 
 .mux-pane-actions svg {
-  width: 16px;
-  height: 16px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.4;
+  width: 15px;
+  height: 15px;
+}
+
+.mux-pane-actions svg.is-rows {
+  transform: rotate(90deg);
 }
 
 .mux-pane-frame {
@@ -233,7 +226,7 @@ function onDrop(event: DragEvent): void {
   height: 100%;
   min-width: 0;
   min-height: 0;
-  background: #fff;
+  background: #181818;
   border: 0;
 }
 

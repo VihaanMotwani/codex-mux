@@ -137,9 +137,9 @@ function onDividerPointerDown(event: PointerEvent): void {
 .mux-divider {
   position: relative;
   z-index: 5;
-  flex: 0 0 5px;
+  flex: 0 0 6px;
   padding: 0;
-  background: #080907;
+  background: #0d0d0d;
   border: 0;
 }
 
@@ -154,13 +154,19 @@ function onDividerPointerDown(event: PointerEvent): void {
 .mux-divider::after {
   content: "";
   position: absolute;
-  inset: 1px;
-  background: #24251f;
-  opacity: 0;
-  transition: opacity 120ms ease;
+  background: rgb(255 255 255 / 8%);
+  transition: background 120ms ease;
+}
+
+.is-horizontal > .mux-divider::after {
+  inset: 0 2px;
+}
+
+.is-vertical > .mux-divider::after {
+  inset: 2px 0;
 }
 
 .mux-divider:hover::after {
-  opacity: 1;
+  background: rgb(255 255 255 / 22%);
 }
 </style>

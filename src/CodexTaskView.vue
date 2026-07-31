@@ -471,6 +471,7 @@
       <section
         class="content-root"
         :class="{
+          'is-pane-view': isPaneView,
           'is-virtual-keyboard-open': isTerminalKeyboardLayoutActive,
           'is-terminal-open': isComposerTerminalOpen,
         }"
@@ -4820,6 +4821,22 @@ async function loadWorktreeBranches(sourceCwd: string): Promise<void> {
 
 .content-root {
   @apply h-full min-h-0 min-w-0 w-full flex flex-col overflow-y-hidden overflow-x-hidden bg-white;
+}
+
+.content-root.is-pane-view :deep(.content-header) {
+  display: none;
+}
+
+.content-root.is-pane-view .content-body {
+  padding-top: 0;
+  padding-bottom: 0.625rem;
+  gap: 0;
+}
+
+.content-root.is-pane-view .composer-with-queue {
+  padding-right: 0.625rem;
+  padding-left: 0.625rem;
+  padding-bottom: 0;
 }
 
 .content-root.is-virtual-keyboard-open {

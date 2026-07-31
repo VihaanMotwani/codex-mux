@@ -35,3 +35,34 @@ and persistence while retaining the complete interactive Codex task view.
 Do not actively control the same task in Codex Desktop and Codex Mux at the same
 time. Codex Mux owns any task opened in one of its panes until it is moved or
 closed there.
+
+## Codex Desktop visual polish
+
+### Setup
+
+1. Use a macOS system set to dark appearance.
+2. Launch the packaged app at its default `1500 × 940` window size.
+3. Keep at least one existing task and one new-task pane visible.
+
+### Checks
+
+1. Confirm the sidebar, workspace bar, pane headers, task surfaces, and composer
+   use restrained near-black layers with subtle neutral borders and no neon
+   accent treatment.
+2. Confirm the app uses the macOS system font, compact task rows, consistent
+   Tabler line icons, rounded workspace tabs, and a rounded dark composer.
+3. Hover and keyboard-focus New task, search, refresh, workspace, and pane
+   controls; confirm each state remains visible without shifting layout.
+4. Filter the task rail and confirm unrelated tasks disappear and return when
+   the query is cleared.
+5. Split, zoom, restore, and close panes; confirm their headers and embedded task
+   views remain aligned at the default size and the `1000 × 680` minimum size.
+6. Confirm focused, running, waiting, selected, disabled, and empty-task states
+   remain distinguishable without relying on a bright global accent.
+7. Relaunch the packaged app and confirm the polished shell does not change
+   workspace persistence or task ownership.
+
+### Cleanup
+
+Close any temporary panes or workspaces created during the check. Do not submit a
+message from a task that is also being controlled in Codex Desktop.

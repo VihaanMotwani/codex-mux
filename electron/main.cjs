@@ -30,7 +30,7 @@ async function createWindow() {
     height: 940,
     minWidth: 1000,
     minHeight: 680,
-    backgroundColor: '#0b0c0a',
+    backgroundColor: '#0d0d0d',
     title: 'Codex Mux',
     titleBarStyle: 'hiddenInset',
     trafficLightPosition: { x: 14, y: 18 },
